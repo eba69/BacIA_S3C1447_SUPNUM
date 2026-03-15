@@ -1,0 +1,10 @@
+const express = require('express');
+const rp = express.Router();
+const { getPlanning, createEvent, updateEvent, deleteEvent, getPerformances } = require('../controllers/planningController');
+const { protect } = require('../middleware/auth');
+rp.get('/', protect, getPlanning);
+rp.post('/', protect, createEvent);
+rp.put('/:id', protect, updateEvent);
+rp.delete('/:id', protect, deleteEvent);
+rp.get('/performances', protect, getPerformances);
+module.exports = rp;
